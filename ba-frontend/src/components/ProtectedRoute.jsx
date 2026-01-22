@@ -9,7 +9,15 @@ const ProtectedRoute = ({ children, allowRoles }) => {
   }
 
   if (allowRoles && !allowRoles.includes(role)) {
-    return <Navigate to="/inventory" replace />;
+    // Redirect user to appropriate default page based on role
+    if (role === "ADMIN") {
+      return <Navigate to="/dashboard" replace />;
+    } else if (role === "STAFF") {
+      return <Navigate to="/inventory" replace />;
+    } else {
+      // Unknown role: force login (or show unauthorized page)
+      return <Navigate to="/login" replace />;
+    }
   }
 
   return children;

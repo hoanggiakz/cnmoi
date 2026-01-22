@@ -12,11 +12,11 @@ function App() {
         {/* PUBLIC */}
         <Route path="/login" element={<Login />} />
 
-        {/* PRIVATE */}
+        {/* PRIVATE - role-based */}
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowRoles={["ADMIN"]}>
               <AdminLayout>
                 <Dashboard />
               </AdminLayout>
@@ -27,7 +27,7 @@ function App() {
         <Route
           path="/inventory"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowRoles={["ADMIN", "STAFF"]}>
               <AdminLayout>
                 <Inventory />
               </AdminLayout>
@@ -37,32 +37,9 @@ function App() {
 
         {/* DEFAULT */}
         <Route path="*" element={<Login />} />
-        <Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute allowRoles={["ADMIN"]}>
-      <AdminLayout>
-        <Dashboard />
-      </AdminLayout>
-    </ProtectedRoute>
-  }
-/>
-
-<Route
-  path="/inventory"
-  element={
-    <ProtectedRoute allowRoles={["ADMIN", "STAFF"]}>
-      <AdminLayout>
-        <Inventory />
-      </AdminLayout>
-    </ProtectedRoute>
-  }
-/>
-
       </Routes>
     </BrowserRouter>
   );
 }
-
 
 export default App;
